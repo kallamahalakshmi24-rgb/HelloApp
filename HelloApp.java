@@ -1,7 +1,7 @@
 package com.srm.helloapp;
 
-public class HelloApp5 {
-	
+public class HelloApp6 {
+
 
 	 public static void main(String[] args) {
 
@@ -9,19 +9,19 @@ public class HelloApp5 {
 	     if (args.length == 0) {
 	         System.out.println("Hello, World!");
 	     } else {
-	         StringBuilder names = new StringBuilder();
 
-	         // Enhanced for loop to iterate through arguments
+	         StringBuilder nameBuilder = new StringBuilder();
+
+	         // Enhanced for loop to append names with delimiter
 	         for (String name : args) {
-	             // Add comma only if it's not the first element
-	             if (names.length() > 0) {
-	                 names.append(", ");
-	             }
-	             names.append(name);
+	             nameBuilder.append(name).append(", ");
 	         }
 
-	         // Print greeting
-	         System.out.println("Hello, " + names + "!");
+	         // Remove trailing ", "
+	         if (nameBuilder.length() > 0) {
+	             String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+	             System.out.println("Hello, " + names + "!");
+	         }
 	     }
 	 }
 }
