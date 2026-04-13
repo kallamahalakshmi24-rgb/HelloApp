@@ -1,27 +1,20 @@
 package com.srm.helloapp;
 
-public class HelloApp6 {
+public class HelloApp7 {
+      public static void main(String[] args) {
 
-
-	 public static void main(String[] args) {
+	     String greeting;
 
 	     // Check if no arguments are provided
 	     if (args.length == 0) {
-	         System.out.println("Hello, World!");
+	         greeting = "Hello, World!";
 	     } else {
-
-	         StringBuilder nameBuilder = new StringBuilder();
-
-	         // Enhanced for loop to append names with delimiter
-	         for (String name : args) {
-	             nameBuilder.append(name).append(", ");
-	         }
-
-	         // Remove trailing ", "
-	         if (nameBuilder.length() > 0) {
-	             String names = nameBuilder.substring(0, nameBuilder.length() - 2);
-	             System.out.println("Hello, " + names + "!");
-	         }
+	         // Join all names with comma and space
+	         String names = String.join(", ", args);
+	         greeting = "Hello, " + names + "!";
 	     }
+
+	     // Print the greeting
+	     System.out.println(greeting);
 	 }
 }
